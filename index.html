@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đọc file TXT vào Web</title>
+    <style>
+        #hien-thi {
+            white-space: pre-wrap; /* Giữ nguyên xuống dòng từ file txt */
+            border: 1px solid #ccc;
+            padding: 15px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Nội dung từ file văn bản:</h1>
+    <div id="hien-thi">Đang tải nội dung...</div>
+
+    <script>
+        // Hàm đọc file txt
+        fetch('noidung.txt')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Không tìm thấy file txt");
+                }
+                return response.text();
+            })
+            .then(data => {
+                // Gắn nội dung vào thẻ div
+                document.getElementById('hien-thi').innerText = data;
+            })
+            .catch(error => {
+                console.error("Lỗi:", error);
+                document.getElementById('hien-thi').innerText = "Lỗi khi tải file!";
+            });
+    </script>
+
+</body>
+</html>
